@@ -6,11 +6,12 @@
 <style>
 body{background:#0f0f1a;color:white;font-family:Arial;text-align:center;padding:20px}
 h1{font-size:32px;background:linear-gradient(90deg,#a855f7,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.box{border:2px dashed #a855f7;padding:30px;border-radius:20px;margin:15px 0}
+.box{border:2px dashed #a855f7;padding:20px;border-radius:20px;margin:15px 0}
 button{width:100%;padding:15px;border:none;border-radius:15px;font-size:18px;font-weight:bold;color:white;background:linear-gradient(90deg,#a855f7,#f97316);margin-top:10px}
 input,textarea{width:95%;padding:12px;border-radius:12px;border:none;margin:8px 0}
 .tab{padding:10px 15px;background:#222;border-radius:20px;display:inline-block;margin:5px}
 .active{background:#a855f7}
+.small{font-size:12px;color:#aaa}
 </style>
 </head>
 <body>
@@ -25,7 +26,7 @@ input,textarea{width:95%;padding:12px;border-radius:12px;border:none;margin:8px 
 <div id="photo" class="box">
 <p>Photo Daalo</p>
 <input type="file" accept="image/*">
-<textarea>Cat wakes up and starts typing fast on keyboard</textarea>
+<textarea id="p1">Cat wakes up and starts typing fast on keyboard</textarea>
 </div>
 
 <div id="prompt" class="box" style="display:none">
@@ -33,13 +34,14 @@ input,textarea{width:95%;padding:12px;border-radius:12px;border:none;margin:8px 
 <textarea>Ek billi office me so rahi hai, boss aa jata hai</textarea>
 </div>
 
-<select style="width:100%;padding:12px;border-radius:12px">
-<option>Funny Style 😂</option>
-<option>Cute Style 🥰</option>
-<option>Cinematic Style 🎬</option>
-</select>
+<div class="box" style="border-color:#22c55e">
+<p>🔑 Apni Replicate Chabi Yahan Daalo</p>
+<input type="password" id="token" placeholder="r8_... paste karo">
+<button onclick="saveToken()" style="background:#22c55e">Chabi Save Karo</button>
+<p id="status" class="small">Chabi sirf is mobile me save hogi, GitHub pe nahi jayegi</p>
+</div>
 
-<button onclick="alert('NiVO me AI jodne ke baad yahan se video banegi!')">Video Banao - 2 Credits</button>
+<button onclick="makeVideo()">Video Banao - 2 Credits</button>
 <p>12 Credits bache hai</p>
 
 <script>
@@ -47,6 +49,20 @@ function show(t){
 document.getElementById('photo').style.display=t=='photo'?'block':'none';
 document.getElementById('prompt').style.display=t=='prompt'?'block':'none';
 }
+function saveToken(){
+let v=document.getElementById('token').value;
+if(!v){alert('Pehle chabi paste karo');return;}
+localStorage.setItem('nivo_token',v);
+document.getElementById('status').innerText='✅ Chabi save ho gayi! Ab Video Banao dabao';
+alert('Chabi save ho gayi bhai!');
+}
+function makeVideo(){
+let t=localStorage.getItem('nivo_token');
+if(!t){alert('Pehle upar chabi daalo bhai!');return;}
+alert('Chabi mil gayi! Ab agla step backend jodna hai, tab video banegi.');
+}
+let saved=localStorage.getItem('nivo_token');
+if(saved){document.getElementById('status').innerText='✅ Chabi pehle se save hai';}
 </script>
 </body>
 </html>
