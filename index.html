@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NiVO - Photo Se Video Banao</title>
+<style>
+body{background:#0f0f1a;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{font-size:32px;background:linear-gradient(90deg,#a855f7,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.box{border:2px dashed #a855f7;padding:30px;border-radius:20px;margin:15px 0}
+button{width:100%;padding:15px;border:none;border-radius:15px;font-size:18px;font-weight:bold;color:white;background:linear-gradient(90deg,#a855f7,#f97316);margin-top:10px}
+input,textarea{width:95%;padding:12px;border-radius:12px;border:none;margin:8px 0}
+.tab{padding:10px 15px;background:#222;border-radius:20px;display:inline-block;margin:5px}
+.active{background:#a855f7}
+</style>
+</head>
+<body>
+<h1>NiVO</h1>
+<p>Apni Photo Se Video Banao 🔥</p>
+
+<div>
+<span class="tab active" onclick="show('photo')">📸 Photo se Video</span>
+<span class="tab" onclick="show('prompt')">✍️ Prompt se Video</span>
+</div>
+
+<div id="photo" class="box">
+<p>Photo Daalo</p>
+<input type="file" accept="image/*">
+<textarea>Cat wakes up and starts typing fast on keyboard</textarea>
+</div>
+
+<div id="prompt" class="box" style="display:none">
+<p>Prompt Likho</p>
+<textarea>Ek billi office me so rahi hai, boss aa jata hai</textarea>
+</div>
+
+<select style="width:100%;padding:12px;border-radius:12px">
+<option>Funny Style 😂</option>
+<option>Cute Style 🥰</option>
+<option>Cinematic Style 🎬</option>
+</select>
+
+<button onclick="alert('NiVO me AI jodne ke baad yahan se video banegi!')">Video Banao - 2 Credits</button>
+<p>12 Credits bache hai</p>
+
+<script>
+function show(t){
+document.getElementById('photo').style.display=t=='photo'?'block':'none';
+document.getElementById('prompt').style.display=t=='prompt'?'block':'none';
+}
+</script>
+</body>
+</html>
